@@ -114,9 +114,15 @@ var Quiz = (function () {
   }
 
   /* ---------- 공통 틀 ---------- */
+  /* 진행 점: 푼 문항은 채워진 점, 지금 문항은 굵은 테두리, 남은 문항은 빈 점 (글자 없음, 숫자는 옆에 따로 표시) */
+  function progressDots() {
+    var i, s = '<span class="pdots" aria-hidden="true">';
+    for (i = 0; i < S.qs.length; i++) s += '<span class="pd' + (i < S.idx ? ' done' : i === S.idx ? ' now' : '') + '"></span>';
+    return s + '</span>';
+  }
   function head() {
     return '<header class="qhead"><button class="btn small" data-act="exit">나가기</button>' +
-      '<div class="progress">' + (S.idx + 1) + ' / ' + S.qs.length + '</div>' +
+      '<div class="progress">' + (S.idx + 1) + ' / ' + S.qs.length + progressDots() + '</div>' +
       '<div class="tools"><button class="btn small read-btn" data-act="read"' + (Speech.ok() ? '' : ' hidden') + '>' + Util.speaker + ' 읽어 주기</button>' +
       '<button class="btn small" data-act="hint">힌트</button></div></header>';
   }
