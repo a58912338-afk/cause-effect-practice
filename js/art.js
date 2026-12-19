@@ -113,7 +113,9 @@
     blank: function () { return paper(); },
     paperwet: function () { return paper() + e(50, 56, 20, 16, '#9dc2de') + l('M34 30H66', k.gray, 3); },
     window: function () { return r(16, 14, 68, 72, k.sky, 3) + l('M50 14V86M16 50H84', INK, 2.5); },
-    windowopen: function () { return r(16, 14, 68, 72, k.sky, 3) + p('M16 14L46 22V78L16 86Z', '#e8f2f8') + l('M58 36H84M58 54H78', k.dblue, 3.5); },
+    windowopen: function () {
+      return r(10, 12, 58, 76, k.sky, 3) + l('M39 12V88M10 50H68', INK, 2.5) + p('M68 12L92 22V78L68 88Z', '#e8f2f8') + l('M72 34L88 38M72 60L88 64', INK, 2) + l('M2 40H8M2 56H8', k.dblue, 3.5);
+    },
     chalk: function () { return g('rotate(-30 50 50)', r(24, 40, 52, 20, '#fff', 6)); },
     chalkboard: function () { return r(6, 16, 88, 60, k.brown, 3) + r(12, 22, 76, 48, '#5e8c72', 2) + l('M22 38Q34 28 46 40T72 38', '#fff', 3) + r(14, 78, 72, 6, k.gray, 2); },
     glue: function () { return p('M38 36H62L66 82H34Z', '#fff') + r(40, 18, 20, 18, k.orange, 3) + r(40, 52, 20, 16, k.sky, 2); },
@@ -201,6 +203,20 @@
     sparkle: function () { return sparkle1(50, 50, .6) + sparkle1(22, 24, .28) + sparkle1(80, 28, .22); },
     sweat: function () { return drop(30, 20, 1.3) + drop(66, 36, 1); },
     crosswalk: function () { return r(8, 26, 84, 48, k.dgray, 3) + r(18, 26, 10, 48, '#fff', 0) + r(38, 26, 10, 48, '#fff', 0) + r(58, 26, 10, 48, '#fff', 0) + r(78, 26, 8, 48, '#fff', 0); },
+    smartphone: function () { return r(30, 8, 40, 84, k.dgray, 8) + r(35, 18, 30, 60, '#e8f2f8', 3) + c(50, 85, 3, '#fff'); },
+    battery: function () { return r(14, 34, 60, 34, '#fff', 6) + r(74, 44, 9, 14, k.dgray, 2) + r(20, 40, 48, 22, '#7fc08b', 3); },
+    plug: function () { return l('M40 30V12M60 30V12', INK, 5) + r(30, 30, 40, 28, k.gray, 8) + l('M50 58V90', INK, 4); },
+    kite: function () { return p('M50 8L78 40L50 72L22 40Z', k.red) + l('M50 8V72M22 40H78', INK, 2) + l('M50 72Q38 82 50 88Q60 93 50 98', INK, 2.5); },
+    gamepad: function () {
+      return p('M14 40Q14 30 24 30H76Q86 30 86 40L90 68Q92 80 82 80Q74 80 70 70H30Q26 80 18 80Q8 80 10 68Z', '#9fb6c9') +
+        l('M30 42V58M22 50H38', INK, 4) + c(66, 44, 4.5, k.red) + c(77, 54, 4.5, k.yellow);
+    },
+    ramen: function () {
+      return l('M70 22L92 46M76 18L98 42', k.brown, 3) + p('M10 50H90Q88 86 50 88Q12 86 10 50Z', k.red) +
+        l('M20 49Q28 37 36 49T52 49T68 49T82 49', k.yellow, 5) + l('M34 36Q28 28 34 20M50 34Q44 26 50 18', k.dgray, 3);
+    },
+    fireworks: function () { return star(30, 36, 26, 10, 8, k.yellow) + star(70, 62, 22, 9, 8, k.pink) + star(68, 22, 11, 4, 6, '#9fd0e8') + star(26, 76, 9, 4, 6, '#b8e0b0'); },
+    stopbutton: function () { return c(50, 50, 34, k.red) + tx(50, 57, 18, 'STOP', '#fff'); },
     morning: function () { return G.sunrise(); },
     star: function () { return star(50, 50, 38, 16, 5, k.yellow); }
   };
@@ -261,7 +277,7 @@
 
   function layout(n) {
     if (n === 1) return [[50, 50, 1]];
-    if (n === 2) return [[26, 52, 0.56], [74, 52, 0.56]];
+    if (n === 2) return [[27, 52, 0.64], [73, 52, 0.64]];
     return [[17, 52, 0.4], [50, 52, 0.4], [83, 52, 0.4]];
   }
 
@@ -278,7 +294,10 @@
 
   window.Art = {
     svg: function (spec, cls) {
-      return '<svg class="' + (cls || 'pic') + '" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + inner(spec) + '</svg>';
+      /* 표정이 있는 인물 한 명만 그릴 때는 얼굴이 크게 보이도록 상체만 확대한다 (감정 낱말 학습용) */
+      var toks = String(spec).trim().split(/\s+/), t = toks.length === 1 ? parseToken(toks[0]) : null;
+      var vb = t && t.who && t.emo !== 'ok' && !t.pose ? '14 2 72 72' : '0 0 100 100';
+      return '<svg class="' + (cls || 'pic') + '" viewBox="' + vb + '" aria-hidden="true" focusable="false">' + inner(spec) + '</svg>';
     },
     /* 검증용: spec 안에 그림이 없는 낱말이 있는지 */
     unknown: function (spec) {
